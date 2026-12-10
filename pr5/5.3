@@ -22,7 +22,6 @@ public class Task3 {
         }
     }
 
-    // слияние двух отсортированных подмассивов
     public static void merge(Student[] arr, int left, int mid, int right) {
         Student[] tmp = new Student[right - left + 1];
         int i = left, j = mid + 1, k = 0;
@@ -35,7 +34,6 @@ public class Task3 {
         System.arraycopy(tmp, 0, arr, left, tmp.length);
     }
 
-    // сортировка слиянием
     public static void mergeSort(Student[] arr, int left, int right) {
         if (left < right) {
             int mid = (left + right) / 2;
@@ -63,7 +61,6 @@ public class Task3 {
             list2[i] = new Student(sc.nextInt(), sc.next());
         }
 
-        // объединяем два списка в один
         Student[] merged = new Student[n1 + n2];
         System.arraycopy(list1, 0, merged, 0, n1);
         System.arraycopy(list2, 0, merged, n1, n2);
