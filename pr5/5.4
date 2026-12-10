@@ -1,6 +1,5 @@
 public class Task4 {
 
-    // собственный класс, реализующий Comparable — задаём, что значит «меньше»
     static class Book implements Comparable<Book> {
         String title;
         int pages;
@@ -10,7 +9,6 @@ public class Task4 {
             this.pages = pages;
         }
 
-        // своя реализация compareTo: сортировка по числу страниц, при равенстве — по названию
         @Override
         public int compareTo(Book other) {
             if (this.pages != other.pages) {
@@ -25,7 +23,6 @@ public class Task4 {
         }
     }
 
-    // обобщённая сортировка выбором для любых Comparable (как листинг 9.1)
     public static void selectionSort(Comparable[] list) {
         for (int index = 0; index < list.length - 1; index++) {
             int min = index;
