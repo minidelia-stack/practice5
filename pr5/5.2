@@ -4,7 +4,7 @@ public class Task2 {
 
     static class Student {
         String name;
-        double gpa; // итоговый балл
+        double gpa;
 
         Student(String name, double gpa) {
             this.name = name;
@@ -17,15 +17,13 @@ public class Task2 {
         }
     }
 
-    // Comparator: сортировка по итоговым баллам в порядке убывания
     static class SortingStudentsByGPA implements java.util.Comparator<Student> {
         @Override
         public int compare(Student a, Student b) {
-            return Double.compare(b.gpa, a.gpa); // убывание
+            return Double.compare(b.gpa, a.gpa);
         }
     }
 
-    // быстрая сортировка (Quick Sort) по опорному элементу
     public static void quickSort(Student[] arr, int low, int high,
                                  java.util.Comparator<Student> cmp) {
         if (low < high) {
