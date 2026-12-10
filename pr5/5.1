@@ -1,0 +1,52 @@
+import java.util.Scanner;
+
+public class Task1 {
+
+    static class Student implements Comparable<Student> {
+        int iDNumber;
+        String name;
+
+        Student(int id, String name) {
+            this.iDNumber = id;
+            this.name = name;
+        }
+
+        @Override
+        public int compareTo(Student other) {
+            return Integer.compare(this.iDNumber, other.iDNumber);
+        }
+
+        @Override
+        public String toString() {
+            return iDNumber + " " + name;
+        }
+    }
+
+    // сортировка вставками по Comparable (полиморфный метод, как в листинге 9.1)
+    public static void insertionSort(Comparable[] list) {
+        for (int i = 1; i < list.length; i++) {
+            Comparable key = list[i];
+            int j = i - 1;
+            while (j >= 0 && list[j].compareTo(key) > 0) {
+                list[j + 1] = list[j];
+                j--;
+            }
+            list[j + 1] = key;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Количество студентов: ");
+        int n = sc.nextInt();
+        Student[] students = new Student[n];
+        for (int i = 0; i < n; i++) {
+            System.out.print("iDNumber и имя студента " + (i + 1) + ": ");
+            students[i] = new Student(sc.nextInt(), sc.next());
+        }
+        insertionSort(students);
+        for (Student s : students) {
+            System.out.println(s);
+        }
+    }
+}
