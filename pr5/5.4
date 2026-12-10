@@ -1,0 +1,55 @@
+public class Task4 {
+
+    // собственный класс, реализующий Comparable — задаём, что значит «меньше»
+    static class Book implements Comparable<Book> {
+        String title;
+        int pages;
+
+        Book(String title, int pages) {
+            this.title = title;
+            this.pages = pages;
+        }
+
+        // своя реализация compareTo: сортировка по числу страниц, при равенстве — по названию
+        @Override
+        public int compareTo(Book other) {
+            if (this.pages != other.pages) {
+                return Integer.compare(this.pages, other.pages);
+            }
+            return this.title.compareTo(other.title);
+        }
+
+        @Override
+        public String toString() {
+            return pages + " стр. — " + title;
+        }
+    }
+
+    // обобщённая сортировка выбором для любых Comparable (как листинг 9.1)
+    public static void selectionSort(Comparable[] list) {
+        for (int index = 0; index < list.length - 1; index++) {
+            int min = index;
+            for (int scan = index + 1; scan < list.length; scan++) {
+                if (list[scan].compareTo(list[min]) < 0) {
+                    min = scan;
+                }
+            }
+            Comparable temp = list[min];
+            list[min] = list[index];
+            list[index] = temp;
+        }
+    }
+
+    public static void main(String[] args) {
+        Book[] books = {
+            new Book("Война и мир", 1300),
+            new Book("Преступление и наказание", 670),
+            new Book("Евгений Онегин", 220),
+            new Book("Капитанская дочка", 220)
+        };
+        selectionSort(books);
+        for (Book b : books) {
+            System.out.println(b);
+        }
+    }
+}
